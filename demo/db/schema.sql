@@ -1,0 +1,34 @@
+-- schema.sql - create demo database and tables
+CREATE DATABASE IF NOT EXISTS wbox_security_demo CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE wbox_security_demo;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  username VARCHAR(64) UNIQUE NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  roles VARCHAR(128) NOT NULL DEFAULT 'user',
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS token_blacklist (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  token VARCHAR(2048) NOT NULL,
+  revoked_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS refresh_tokens (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  user_id INT NOT NULL,
+  refresh_token VARCHAR(512) NOT NULL,
+  expires_at DATETIME NOT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS audit_logs (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  user_id INT,
+  event_type VARCHAR(64),
+  message TEXT,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);

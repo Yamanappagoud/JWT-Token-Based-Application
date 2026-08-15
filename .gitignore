@@ -1,0 +1,17 @@
+# Local runtime artifacts
+*.log
+metrics.log
+
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# PHP local cache
+vendor/
+composer.lock
+
+# Local DB or environment overrides
+*.local.php
+.env
